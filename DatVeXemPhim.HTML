@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Booking System</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            height: 100%;
+        }
+
+        /* Java Swing Style Window */
+        .window {
+            background: #e8e8e8;
+            border: 2px outset #c0c0c0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            background: linear-gradient(to bottom, #0078d4, #106ebe);
+            color: white;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .window-icon {
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            background: #f0f0f0;
+            border-bottom: 1px solid #a0a0a0;
+            padding: 2px;
+            display: flex;
+        }
+
+        .menu-item {
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 11px;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #e0e0e0;
+            border: 1px solid #a0a0a0;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 10px;
+            background: #f0f0f0;
+            overflow: auto;
+        }
+
+        /* Java Swing Button */
+        .swing-button {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+            border: 2px outset #c0c0c0;
+            padding: 4px 12px;
+            font-size: 11px;
+            cursor: pointer;
+            margin: 2px;
+            min-width: 75px;
+        }
+
+        .swing-button:hover {
+            background: linear-gradient(to bottom, #f5f5f5, #d5d5d5);
+        }
+
+        .swing-button:active {
+            border: 2px inset #c0c0c0;
+            background: linear-gradient(to bottom, #d0d0d0, #f0f0f0);
+        }
+
+        .swing-button:disabled {
+            color: #808080;
+            background: #e0e0e0;
+            border: 2px outset #d0d0d0;
+            cursor: default;
+        }
+
+        /* Java Swing Panel */
+        .swing-panel {
+            background: #f0f0f0;
+            border: 2px inset #c0c0c0;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .swing-panel-title {
+            background: #e0e0e0;
+            border: 1px outset #c0c0c0;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin: -10px -10px 10px -10px;
+        }
+
+        /* Java Swing Table */
+        .swing-table {
+            border: 2px inset #c0c0c0;
+            background: white;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .swing-table th {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+            border-right: 1px solid #a0a0a0;
+            border-bottom: 1px solid #a0a0a0;
+            padding: 4px 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .swing-table td {
+            border-right: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 4px 8px;
+        }
+
+        .swing-table tr:hover {
+            background: #e0f0ff;
+        }
+
+        .swing-table tr.selected {
+            background: #316ac5;
+            color: white;
+        }
+
+        /* Java Swing Input */
+        .swing-input {
+            border: 2px inset #c0c0c0;
+            padding: 2px 4px;
+            font-size: 11px;
+            background: white;
+            font-family: inherit;
+        }
+
+        .swing-input:focus {
+            outline: none;
+            border: 2px inset #4080ff;
+        }
+
+        /* Java Swing Label */
+        .swing-label {
+            font-size: 11px;
+            margin: 2px 0;
+            display: block;
+        }
+
+        /* Dialog */
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .dialog {
+            background: #f0f0f0;
+            border: 2px outset #c0c0c0;
+            min-width: 400px;
+            max-width: 600px;
+        }
+
+        .dialog-title {
+            background: linear-gradient(to bottom, #0078d4, #106ebe);
+            color: white;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dialog-close {
+            background: #c0c0c0;
+            border: 1px outset #c0c0c0;
+            width: 16px;
+            height: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+        }
+
+        .dialog-close:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        .dialog-content {
+            padding: 10px;
+        }
+
+        /* Seat Grid */
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 2px;
+            max-width: 400px;
+            margin: 10px auto;
+        }
+
+        .seat {
+            width: 24px;
+            height: 24px;
+            border: 1px outset #c0c0c0;
+            background: #e0e0e0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .seat:hover:not(.booked) {
+            background: #d0d0ff;
+        }
+
+        .seat.selected {
+            background: #4080ff;
+            color: white;
+            border: 1px inset #c0c0c0;
+        }
+
+        .seat.booked {
+            background: #ff8080;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .seat.row-label {
+            background: transparent;
+            border: none;
+            cursor: default;
+            font-weight: bold;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: #f0f0f0;
+            border-top: 1px solid #a0a0a0;
+            padding: 2px 8px;
+            font-size: 11px;
+            color: #606060;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            background: #f0f0f0;
+            border-bottom: 1px solid #a0a0a0;
+            padding: 4px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Form Layout */
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            gap: 10px;
+        }
+
+        .form-row .swing-label {
+            min-width: 100px;
+            margin: 0;
+        }
+
+        .form-row .swing-input {
+            flex: 1;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="window">
+   <div class="title-bar">
+    <div class="window-icon">
+     🎬
+    </div><span id="window-title">Hệ thống đặt vé xem phim</span>
+   </div>
+   <div class="menu-bar">
+    <div class="menu-item" id="file-menu">
+     File
+    </div>
+    <div class="menu-item" id="booking-menu">
+     Booking
+    </div>
+    <div class="menu-item" id="help-menu">
+     Help
+    </div>
+   </div>
+   <div class="toolbar"><button class="swing-button" id="book-ticket-btn" onclick="showBookingDialog()">Đặt vé</button> <button class="swing-button" id="view-bookings-btn" onclick="showBookingsView()">Xem chổ ngồi</button> <button class="swing-button" onclick="refreshData()">Làm mới</button>
+   </div>
+   <div class="content-area" id="main-content">
+    <div class="swing-panel">
+     <div class="swing-panel-title">
+      Movie Listings
+     </div>
+     <table class="swing-table" id="movies-table">
+      <thead>
+       <tr>
+        <th>Movie</th>
+        <th>Genre</th>
+        <th>Duration</th>
+        <th>Price (VND)</th>
+        <th>Rating</th>
+       </tr>
+      </thead>
+      <tbody id="movies-tbody">
+      </tbody>
+     </table>
+    </div>
+    <div class="swing-panel">
+     <div class="swing-panel-title">
+      Cinema Locations
+     </div>
+     <table class="swing-table" id="cinemas-table">
+      <thead>
+       <tr>
+        <th>Cinema</th>
+        <th>Address</th>
+        <th>Available Showtimes</th>
+       </tr>
+      </thead>
+      <tbody id="cinemas-tbody">
+      </tbody>
+     </table>
+    </div>
+   </div>
+   <div class="status-bar" id="status-bar">
+    Ready - Select a movie and cinema to book tickets
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            background_color: "#f0f0f0",
+            surface_color: "#e8e8e8", 
+            text_color: "#000000",
+            primary_action_color: "#0078d4",
+            secondary_action_color: "#c0c0c0",
+            window_title: "Hệ thống đặt vé xem phim",
+            file_menu_text: "File",
+            booking_menu_text: "Đặt vé", 
+            help_menu_text: "Help",
+            book_ticket_text: "Đặt vé xem phim",
+            view_bookings_text: "Xem chổ ngồi",
+            confirm_text: "Xác nhận đặt vé",
+            font_family: "Segoe UI",
+            font_size: 11
+        };
+
+        // Sample data
+        const movies = [
+            { id: "1", title: "Avengers: Endgame", genre: "Action", duration: "181 min", price: 100000, rating: "8.4" },
+            { id: "2", title: "Quỷ ăn tạng 3", genre: "Sci-Fi", duration: "148 min", price: 90000, rating: "8.8" },
+            { id: "3", title: "Tử chiến trên không", genre: "Drama", duration: "142 min", price: 85000, rating: "9.3" },
+            { id: "4", title: "Bộ tứ báo thủ", genre: "Thriller", duration: "132 min", price: 95000, rating: "8.6" }
+        ];
+
+        const cinemas = [
+            { id: "1", name: "CGV Vincom Center CS1", address: "910 Ngô Quyền, An Hải, Sơn Trà, Đà Nẵng", showtimes: "09:00, 12:00, 15:00, 18:00, 21:00" },
+            { id: "2", name: "CGV GO! CS2", address: "257 Hùng Vương, Thạc Gián, Thanh Khê, Đà Nẵng", showtimes: "10:00, 13:00, 16:00, 19:00, 22:00" },
+        ];
+
+        let selectedMovie = null;
+        let selectedCinema = null;
+        let selectedShowtime = null;
+        let selectedSeats = [];
+        let bookings = [];
+
+        const dataHandler = {
+            onDataChanged(data) {
+                bookings = data;
+                updateStatus(`${bookings.length} bookings in database`);
+                if (document.getElementById('bookings-table')) {
+                    renderBookingsTable();
+                }
+            }
+        };
+
+        async function initApp() {
+            const initResult = await window.dataSdk.init(dataHandler);
+            if (!initResult.isOk) {
+                updateStatus("Failed to initialize database");
+                return;
+            }
+            
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        applyConfig(config);
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (value) => {
+                                    config.background_color = value;
+                                    window.elementSdk.setConfig({ background_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.surface_color || defaultConfig.surface_color,
+                                set: (value) => {
+                                    config.surface_color = value;
+                                    window.elementSdk.setConfig({ surface_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    config.text_color = value;
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                                set: (value) => {
+                                    config.primary_action_color = value;
+                                    window.elementSdk.setConfig({ primary_action_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                                set: (value) => {
+                                    config.secondary_action_color = value;
+                                    window.elementSdk.setConfig({ secondary_action_color: value });
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => config.font_family || defaultConfig.font_family,
+                            set: (value) => {
+                                config.font_family = value;
+                                window.elementSdk.setConfig({ font_family: value });
+                            }
+                        },
+                        fontSizeable: {
+                            get: () => config.font_size || defaultConfig.font_size,
+                            set: (value) => {
+                                config.font_size = value;
+                                window.elementSdk.setConfig({ font_size: value });
+                            }
+                        }
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["window_title", config.window_title || defaultConfig.window_title],
+                        ["file_menu_text", config.file_menu_text || defaultConfig.file_menu_text],
+                        ["booking_menu_text", config.booking_menu_text || defaultConfig.booking_menu_text],
+                        ["help_menu_text", config.help_menu_text || defaultConfig.help_menu_text],
+                        ["book_ticket_text", config.book_ticket_text || defaultConfig.book_ticket_text],
+                        ["view_bookings_text", config.view_bookings_text || defaultConfig.view_bookings_text],
+                        ["confirm_text", config.confirm_text || defaultConfig.confirm_text]
+                    ])
+                });
+            }
+            
+            renderTables();
+            updateStatus("Application initialized successfully");
+        }
+
+        function applyConfig(config) {
+            const bgColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const fontFamily = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+
+            document.body.style.fontFamily = `${fontFamily}, Tahoma, Geneva, Verdana, sans-serif`;
+            document.body.style.fontSize = `${fontSize}px`;
+            document.body.style.backgroundColor = bgColor;
+            document.body.style.color = textColor;
+
+            const window = document.querySelector('.window');
+            if (window) {
+                window.style.backgroundColor = surfaceColor;
+            }
+
+            const contentArea = document.querySelector('.content-area');
+            if (contentArea) {
+                contentArea.style.backgroundColor = bgColor;
+            }
+
+            const windowTitle = document.getElementById('window-title');
+            if (windowTitle) {
+                windowTitle.textContent = config.window_title || defaultConfig.window_title;
+            }
+
+            const fileMenu = document.getElementById('file-menu');
+            if (fileMenu) {
+                fileMenu.textContent = config.file_menu_text || defaultConfig.file_menu_text;
+            }
+
+            const bookingMenu = document.getElementById('booking-menu');
+            if (bookingMenu) {
+                bookingMenu.textContent = config.booking_menu_text || defaultConfig.booking_menu_text;
+            }
+
+            const helpMenu = document.getElementById('help-menu');
+            if (helpMenu) {
+                helpMenu.textContent = config.help_menu_text || defaultConfig.help_menu_text;
+            }
+
+            const bookTicketBtn = document.getElementById('book-ticket-btn');
+            if (bookTicketBtn) {
+                bookTicketBtn.textContent = config.book_ticket_text || defaultConfig.book_ticket_text;
+            }
+
+            const viewBookingsBtn = document.getElementById('view-bookings-btn');
+            if (viewBookingsBtn) {
+                viewBookingsBtn.textContent = config.view_bookings_text || defaultConfig.view_bookings_text;
+            }
+
+            const titleBars = document.querySelectorAll('.title-bar, .dialog-title');
+            titleBars.forEach(bar => {
+                bar.style.background = `linear-gradient(to bottom, ${primaryColor}, ${adjustBrightness(primaryColor, -20)})`;
+            });
+
+            const allText = document.querySelectorAll('td, th, label, span, div');
+            allText.forEach(el => {
+                if (!el.style.color && !el.closest('.title-bar') && !el.closest('.dialog-title')) {
+                    el.style.color = textColor;
+                }
+            });
+        }
+
+        function adjustBrightness(hex, percent) {
+            const num = parseInt(hex.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function renderTables() {
+            renderMoviesTable();
+            renderCinemasTable();
+        }
+
+        function renderMoviesTable() {
+            const tbody = document.getElementById('movies-tbody');
+            tbody.innerHTML = movies.map(movie => `
+                <tr onclick="selectMovie('${movie.id}')" data-movie="${movie.id}">
+                    <td>${movie.title}</td>
+                    <td>${movie.genre}</td>
+                    <td>${movie.duration}</td>
+                    <td>${movie.price.toLocaleString()}</td>
+                    <td>⭐ ${movie.rating}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderCinemasTable() {
+            const tbody = document.getElementById('cinemas-tbody');
+            tbody.innerHTML = cinemas.map(cinema => `
+                <tr onclick="selectCinema('${cinema.id}')" data-cinema="${cinema.id}">
+                    <td>${cinema.name}</td>
+                    <td>${cinema.address}</td>
+                    <td>${cinema.showtimes}</td>
+                </tr>
+            `).join('');
+        }
+
+        function selectMovie(movieId) {
+            selectedMovie = movies.find(m => m.id === movieId);
+            
+            document.querySelectorAll('#movies-table tr').forEach(row => {
+                row.classList.remove('selected');
+            });
+            document.querySelector(`[data-movie="${movieId}"]`).classList.add('selected');
+            
+            updateStatus(`Selected movie: ${selectedMovie.title}`);
+        }
+
+        function selectCinema(cinemaId) {
+            selectedCinema = cinemas.find(c => c.id === cinemaId);
+            
+            document.querySelectorAll('#cinemas-table tr').forEach(row => {
+                row.classList.remove('selected');
+            });
+            document.querySelector(`[data-cinema="${cinemaId}"]`).classList.add('selected');
+            
+            updateStatus(`Selected cinema: ${selectedCinema.name}`);
+        }
+
+        function showBookingDialog() {
+            if (!selectedMovie || !selectedCinema) {
+                showMessageDialog("Selection Required", "Please select both a movie and cinema first.");
+                return;
+            }
+
+            const showtimes = selectedCinema.showtimes.split(', ');
+            const bookedSeats = bookings
+                .filter(b => b.cinema_id === selectedCinema.id && b.movie_id === selectedMovie.id)
+                .flatMap(b => b.seats.split(','));
+
+            const dialog = document.createElement('div');
+            dialog.className = 'dialog-overlay';
+            dialog.innerHTML = `
+                <div class="dialog">
+                    <div class="dialog-title">
+                        <span>Book Ticket - ${selectedMovie.title}</span>
+                        <div class="dialog-close" onclick="closeDialog(this)">×</div>
+                    </div>
+                    <div class="dialog-content">
+                        <div class="form-row">
+                            <label class="swing-label">Movie:</label>
+                            <span>${selectedMovie.title} (${selectedMovie.price.toLocaleString()} VND)</span>
+                        </div>
+                        <div class="form-row">
+                            <label class="swing-label">Cinema:</label>
+                            <span>${selectedCinema.name}</span>
+                        </div>
+                        <div class="form-row">
+                            <label class="swing-label">Showtime:</label>
+                            <select class="swing-input" id="showtime-select">
+                                <option value="">Select showtime...</option>
+                                ${showtimes.map(time => `<option value="${time}">${time}</option>`).join('')}
+                            </select>
+                        </div>
+                        
+                        <div class="swing-panel">
+                            <div class="swing-panel-title">Select Seats</div>
+                            <div style="text-align: center; margin: 10px 0; padding: 5px; background: #d0d0d0; border: 1px inset #c0c0c0;">
+                                SCREEN
+                            </div>
+                            <div class="seat-grid" id="seat-grid">
+                                ${generateSeatGrid(bookedSeats)}
+                            </div>
+                            <div style="margin: 10px 0; font-size: 10px;">
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #e0e0e0; border: 1px solid; margin-right: 5px;"></span> Available
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #4080ff; border: 1px solid; margin: 0 5px;"></span> Selected
+                                <span style="display: inline-block; width: 12px; height: 12px; background: #ff8080; border: 1px solid; margin-right: 5px;"></span> Booked
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="swing-label">Customer Name:</label>
+                            <input type="text" class="swing-input" id="customer-name" placeholder="Enter full name">
+                        </div>
+                        <div class="form-row">
+                            <label class="swing-label">Phone:</label>
+                            <input type="tel" class="swing-input" id="customer-phone" placeholder="Enter phone number">
+                        </div>
+                        
+                        <div class="form-row">
+                            <label class="swing-label">Selected Seats:</label>
+                            <span id="selected-seats-display">None</span>
+                        </div>
+                        <div class="form-row">
+                            <label class="swing-label">Total Price:</label>
+                            <span id="total-price-display">0 VND</span>
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button class="swing-button" onclick="closeDialog(this)">Cancel</button>
+                            <button class="swing-button" id="confirm-booking-btn" onclick="confirmBooking()">Confirm</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(dialog);
+            selectedSeats = [];
+            
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const confirmBtn = document.getElementById('confirm-booking-btn');
+            if (confirmBtn) {
+                confirmBtn.textContent = config.confirm_text || defaultConfig.confirm_text;
+            }
+        }
+
+        function generateSeatGrid(bookedSeats) {
+            let html = '';
+            const rows = 8;
+            const seatsPerRow = 10;
+            
+            for (let i = 0; i < rows; i++) {
+                const rowLetter = String.fromCharCode(65 + i);
+                html += `<div class="seat row-label">${rowLetter}</div>`;
+                
+                for (let j = 1; j <= seatsPerRow; j++) {
+                    const seatId = `${rowLetter}${j}`;
+                    const isBooked = bookedSeats.includes(seatId);
+                    html += `<div class="seat ${isBooked ? 'booked' : ''}" 
+                                  data-seat="${seatId}" 
+                                  onclick="${isBooked ? '' : `toggleSeat('${seatId}')`}">
+                                ${isBooked ? '×' : j}
+                             </div>`;
+                }
+            }
+            return html;
+        }
+
+        function toggleSeat(seatId) {
+            const seatElement = document.querySelector(`[data-seat="${seatId}"]`);
+            
+            if (selectedSeats.includes(seatId)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatId);
+                seatElement.classList.remove('selected');
+                seatElement.textContent = seatId.slice(1);
+            } else {
+                selectedSeats.push(seatId);
+                seatElement.classList.add('selected');
+                seatElement.textContent = '✓';
+            }
+            
+            updateBookingDisplay();
+        }
+
+        function updateBookingDisplay() {
+            const seatsDisplay = document.getElementById('selected-seats-display');
+            const priceDisplay = document.getElementById('total-price-display');
+            
+            if (seatsDisplay) {
+                seatsDisplay.textContent = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            }
+            
+            if (priceDisplay) {
+                const total = selectedSeats.length * selectedMovie.price;
+                priceDisplay.textContent = total.toLocaleString() + ' VND';
+            }
+        }
+
+        async function confirmBooking() {
+            if (bookings.length >= 999) {
+                showMessageDialog("Limit Reached", "Maximum limit of 999 bookings reached. Please delete some bookings first.");
+                return;
+            }
+
+            const showtime = document.getElementById('showtime-select').value;
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerPhone = document.getElementById('customer-phone').value.trim();
+
+            if (!showtime) {
+                showMessageDialog("Validation Error", "Please select a showtime.");
+                return;
+            }
+
+            if (!customerName || !customerPhone) {
+                showMessageDialog("Validation Error", "Please enter customer name and phone number.");
+                return;
+            }
+
+            if (selectedSeats.length === 0) {
+                showMessageDialog("Validation Error", "Please select at least one seat.");
+                return;
+            }
+
+            const confirmBtn = document.getElementById('confirm-booking-btn');
+            confirmBtn.classList.add('loading');
+            confirmBtn.textContent = 'Processing...';
+
+            const booking = {
+                id: Date.now().toString(),
+                cinema_id: selectedCinema.id,
+                movie_id: selectedMovie.id,
+                showtime: showtime,
+                customer_name: customerName,
+                phone: customerPhone,
+                seats: selectedSeats.join(','),
+                total_price: selectedSeats.length * selectedMovie.price,
+                booking_date: new Date().toISOString()
+            };
+
+            const result = await window.dataSdk.create(booking);
+
+            if (result.isOk) {
+                showMessageDialog("Success", "Ticket booked successfully!");
+                closeDialog(confirmBtn);
+                updateStatus(`Booking created for ${customerName}`);
+            } else {
+                showMessageDialog("Error", "Failed to create booking. Please try again.");
+                confirmBtn.classList.remove('loading');
+                const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+                confirmBtn.textContent = config.confirm_text || defaultConfig.confirm_text;
+            }
+        }
+
+        function showBookingsView() {
+            const content = document.getElementById('main-content');
+            content.innerHTML = `
+                <div class="swing-panel">
+                    <div class="swing-panel-title">All Bookings</div>
+                    <div style="margin-bottom: 10px;">
+                        <button class="swing-button" onclick="renderTables(); updateStatus('Returned to main view');">Back to Main</button>
+                        <button class="swing-button" onclick="refreshData()">Refresh</button>
+                    </div>
+                    <table class="swing-table" id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Movie</th>
+                                <th>Cinema</th>
+                                <th>Showtime</th>
+                                <th>Seats</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            renderBookingsTable();
+            updateStatus(`Viewing ${bookings.length} bookings`);
+        }
+
+        function renderBookingsTable() {
+            const tbody = document.getElementById('bookings-tbody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = bookings.map(booking => {
+                const movie = movies.find(m => m.id === booking.movie_id);
+                const cinema = cinemas.find(c => c.id === booking.cinema_id);
+                const date = new Date(booking.booking_date);
+                
+                return `
+                    <tr>
+                        <td>${booking.id}</td>
+                        <td>${booking.customer_name}</td>
+                        <td>${booking.phone}</td>
+                        <td>${movie ? movie.title : 'Unknown'}</td>
+                        <td>${cinema ? cinema.name : 'Unknown'}</td>
+                        <td>${booking.showtime}</td>
+                        <td>${booking.seats}</td>
+                        <td>${booking.total_price.toLocaleString()} VND</td>
+                        <td>${date.toLocaleDateString()}</td>
+                        <td>
+                            <button class="swing-button" onclick="deleteBooking('${booking.id}')" 
+                                    data-booking-id="${booking.id}">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function deleteBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            const deleteBtn = document.querySelector(`[data-booking-id="${bookingId}"]`);
+            deleteBtn.classList.add('loading');
+            deleteBtn.textContent = 'Deleting...';
+
+            const result = await window.dataSdk.delete(booking);
+
+            if (result.isOk) {
+                updateStatus(`Booking ${bookingId} deleted successfully`);
+            } else {
+                showMessageDialog("Error", "Failed to delete booking. Please try again.");
+                deleteBtn.classList.remove('loading');
+                deleteBtn.textContent = 'Delete';
+            }
+        }
+
+        function showMessageDialog(title, message) {
+            const dialog = document.createElement('div');
+            dialog.className = 'dialog-overlay';
+            dialog.innerHTML = `
+                <div class="dialog" style="min-width: 300px;">
+                    <div class="dialog-title">
+                        <span>${title}</span>
+                        <div class="dialog-close" onclick="closeDialog(this)">×</div>
+                    </div>
+                    <div class="dialog-content">
+                        <p style="margin: 20px 0;">${message}</p>
+                        <div style="text-align: right;">
+                            <button class="swing-button" onclick="closeDialog(this)">OK</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(dialog);
+        }
+
+        function closeDialog(element) {
+            const dialog = element.closest('.dialog-overlay');
+            if (dialog) {
+                dialog.remove();
+            }
+        }
+
+        function refreshData() {
+            updateStatus("Refreshing data...");
+            renderTables();
+            if (document.getElementById('bookings-table')) {
+                renderBookingsTable();
+            }
+            updateStatus("Data refreshed");
+        }
+
+        function updateStatus(message) {
+            const statusBar = document.getElementById('status-bar');
+            if (statusBar) {
+                statusBar.textContent = message;
+            }
+        }
+
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99b1d1e1261604f4',t:'MTc2MjU3MDgyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

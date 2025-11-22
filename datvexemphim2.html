@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Đặt vé Xem phim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Nền tối cho rạp phim */
+            color: #f3f4f6;
+        }
+        .poster-card {
+            transition: all 0.3s ease;
+        }
+        .poster-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(234, 179, 8, 0.2); /* Bóng mờ màu vàng */
+        }
+        .btn-primary {
+            background-color: #eab308; /* Vàng */
+            color: #111827;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #fde047;
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #374151;
+            color: #f3f4f6;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #374151;
+            border-color: #374151;
+        }
+        .nav-link {
+            position: relative;
+            color: #d1d5db;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #eab308;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Thanh điều hướng (Navigation Bar) -->
+    <header class="bg-gray-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-800">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-bold text-yellow-500">VÉ</span>
+                    <span class="text-3xl font-bold text-white">PHIM</span>
+                </a>
+
+                <!-- Liên kết (Desktop) -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#" class="nav-link">Trang chủ</a>
+                    <a href="#" class="nav-link">Lịch chiếu</a>
+                    <a href="#" class="nav-link">Rạp</a>
+                    <a href="#" class="nav-link">Khuyến mãi</a>
+                </div>
+                
+                <!-- Tìm kiếm và Đăng nhập (Desktop) -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Tìm kiếm phim..." 
+                            class="bg-gray-800 border border-gray-700 text-white rounded-full py-2 px-4 w-64 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                        >
+                        <span class="absolute right-3 top-2.5 text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <button class="btn-secondary whitespace-nowrap">Đăng nhập</button>
+                    <button class="btn-primary whitespace-nowrap">Đăng kí</button>
+                </div>
+                
+                <!-- Nút Menu (Mobile) -->
+                <div class="md:hidden">
+                    <button class="text-gray-300 hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Banner/Carousel chính -->
+        <section class="relative h-[60vh] md:h-[70vh] min-h-[400px] flex items-center justify-center text-center">
+            <div 
+                class="absolute inset-0 bg-cover bg-center" 
+                style="background-image: url('https://placehold.co/1920x1080/000000/FFFFFF?text=Phim+Bom+T%E1%BA%A5n+M%E1%BB%9Bi');"
+            >
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent"></div>
+            </div>
+            <div class="relative z-10 p-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+                    PHIM BOM TẤN MỚI
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto">
+                    Trải nghiệm điện ảnh đỉnh cao với những siêu phẩm hành động và kỹ xảo mãn nhãn.
+                </p>
+                <div class="mt-8">
+                    <button class="btn-primary text-lg">Đặt vé ngay</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Khu vực Phim đang chiếu -->
+        <section class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl font-bold text-white mb-8 border-l-4 border-yellow-500 pl-4">
+                Phim đang chiếu
+            </h2>
+            
+            <!-- Use Case 7: Xem danh sách phim -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                
+                <!-- Phim 1 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+                    <img 
+                        src="hinhanh/quyantang2.jpg" 
+                        alt="Poster Phim 1" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/eab308/111827?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Tên Phim 1</h3>
+                        <p class="text-sm text-gray-400">Hành động, Viễn tưởng</p>
+                        <button class="w-full mt-4 btn-primary text-sm py-2">Mua vé</button>
+                    </div>
+                </div>
+
+                <!-- Phim 2 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+                    <img 
+                        src="hinhanh/avenger.webp" 
+                        alt="Poster Phim 2" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/1e40af/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Tên Phim 2</h3>
+                        <p class="text-sm text-gray-400">Kinh dị, Hồi hộp</p>
+                        <button class="w-full mt-4 btn-primary text-sm py-2">Mua vé</button>
+                    </div>
+                </div>
+
+                <!-- Phim 3 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+                    <img 
+                        src="hinhanh/doremon.webp" 
+                        alt="Poster Phim 3" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/16a34a/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Tên Phim 3</h3>
+                        <p class="text-sm text-gray-400">Hoạt hình, Gia đình</p>
+                        <button class="w-full mt-4 btn-primary text-sm py-2">Mua vé</button>
+                    </div>
+                </div>
+
+                <!-- Phim 4 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+                    <img 
+                        src="hinhanh/mai.webp" 
+                        alt="Poster Phim 4" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/be123c/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Tên Phim 4</h3>
+                        <p class="text-sm text-gray-400">Tình cảm, Lãng mạn</p>
+                        <button class="w-full mt-4 btn-primary text-sm py-2">Mua vé</button>
+                    </div>
+                </div>
+
+                <!-- Phim 5 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+                    <img 
+                        src="hinhanh/tuchientrenkhong.webp" 
+                        alt="Poster Phim 5" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/581c87/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Tên Phim 5</h3>
+                        <p class="text-sm text-gray-400">Tài liệu, Lịch sử</p>
+                        <button class="w-full mt-4 btn-primary text-sm py-2">Mua vé</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <!-- Khu vực Phim sắp chiếu -->
+        <section class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl font-bold text-white mb-8 border-l-4 border-yellow-500 pl-4">
+                Phim sắp chiếu
+            </h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                
+                <!-- Phim 6 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer opacity-70 hover:opacity-100">
+                    <img 
+                        src="hinhanh/hoangtuquy.webp" 
+                        alt="Poster Phim 6" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/4b5563/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Sắp Chiếu 1</h3>
+                        <p class="text-sm text-gray-400">Kinh dị, Bí ẩn</p>
+                        <button class="w-full mt-4 bg-gray-600 text-gray-300 text-sm py-2 rounded-lg cursor-not-allowed">
+                            Chờ ngày chiếu
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phim 7 -->
+                <div class="poster-card bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer opacity-70 hover:opacity-100">
+                    <img 
+                        src="hinhanh/longdienhuong.webp" 
+                        alt="Poster Phim 7" 
+                        class="w-full h-auto aspect-[2/3] object-cover"
+                        onerror="this.src='https://placehold.co/300x450/4b5563/ffffff?text=Image+Error'"
+                    >
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-white truncate">Sắp Chiếu 2</h3>
+                        <p class="text-sm text-gray-400">Hành động, Hài</p>
+                        <button class="w-full mt-4 bg-gray-600 text-gray-300 text-sm py-2 rounded-lg cursor-not-allowed">
+                            Chờ ngày chiếu
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 mt-16">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="flex-shrink-0 flex items-center">
+                        <span class="text-3xl font-bold text-yellow-500">VÉ</span>
+                        <span class="text-3xl font-bold text-white">PHIM</span>
+                    </a>
+                    <p class="text-gray-400 mt-4 text-sm">
+                        Hệ thống đặt vé xem phim trực tuyến hàng đầu Việt Nam.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Về chúng tôi</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Giới thiệu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tuyển dụng</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Điều khoản</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Chăm sóc khách hàng</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Hotline: 1900 0000</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Câu hỏi thường gặp</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Gửi phản hồi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Kết nối với chúng tôi</h4>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <span class="text-2xl">FB</span> <!-- Placeholder icon -->
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <span class="text-2xl">IG</span> <!-- Placeholder icon -->
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <span class="text-2xl">TT</span> <!-- Placeholder icon -->
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                &copy; 2025 VéPhim. Đã đăng ký bản quyền.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
